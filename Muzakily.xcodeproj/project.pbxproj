@@ -1,0 +1,588 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		F8001001001A /* MuzakilyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001001B /* MuzakilyApp.swift */; };
+		F8001001002A /* Commands.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001002B /* Commands.swift */; };
+		F8001001003A /* Song.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001003B /* Song.swift */; };
+		F8001001004A /* Album.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001004B /* Album.swift */; };
+		F8001001005A /* Artist.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001005B /* Artist.swift */; };
+		F8001001006A /* Playlist.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001006B /* Playlist.swift */; };
+		F8001001007A /* Tag.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001007B /* Tag.swift */; };
+		F8001001008A /* APIResponses.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001008B /* APIResponses.swift */; };
+		F8001001009A /* APIConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001009B /* APIConfig.swift */; };
+		F8001001010A /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001010B /* KeychainHelper.swift */; };
+		F8001001011A /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001011B /* APIClient.swift */; };
+		F8001001012A /* AuthManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001012B /* AuthManager.swift */; };
+		F8001001013A /* PlayerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001013B /* PlayerManager.swift */; };
+		F8001001014A /* AuthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001014B /* AuthViewModel.swift */; };
+		F8001001015A /* LibraryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001015B /* LibraryViewModel.swift */; };
+		F8001001016A /* PlayerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001016B /* PlayerViewModel.swift */; };
+		F8001001017A /* SearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001017B /* SearchViewModel.swift */; };
+		F8001001018A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001018B /* ContentView.swift */; };
+		F8001001019A /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001019B /* LoginView.swift */; };
+		F8001001020A /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001020B /* SidebarView.swift */; };
+		F8001001021A /* SongsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001021B /* SongsView.swift */; };
+		F8001001022A /* AlbumsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001022B /* AlbumsView.swift */; };
+		F8001001023A /* ArtistsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001023B /* ArtistsView.swift */; };
+		F8001001024A /* FavoritesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001024B /* FavoritesView.swift */; };
+		F8001001025A /* TagDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001025B /* TagDetailView.swift */; };
+		F8001001026A /* NowPlayingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001026B /* NowPlayingView.swift */; };
+		F8001001027A /* MiniPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001027B /* MiniPlayerView.swift */; };
+		F8001001028A /* PlaylistDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001028B /* PlaylistDetailView.swift */; };
+		F8001001029A /* SmartPlaylistEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001029B /* SmartPlaylistEditor.swift */; };
+		F8001001030A /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001030B /* SearchView.swift */; };
+		F8001001031A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F8001001031B /* Assets.xcassets */; };
+		F8001001034A /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001034B /* SettingsView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F8001000001 /* Muzakily.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Muzakily.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F8001001001B /* MuzakilyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MuzakilyApp.swift; sourceTree = "<group>"; };
+		F8001001002B /* Commands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Commands.swift; sourceTree = "<group>"; };
+		F8001001003B /* Song.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Song.swift; sourceTree = "<group>"; };
+		F8001001004B /* Album.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Album.swift; sourceTree = "<group>"; };
+		F8001001005B /* Artist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Artist.swift; sourceTree = "<group>"; };
+		F8001001006B /* Playlist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Playlist.swift; sourceTree = "<group>"; };
+		F8001001007B /* Tag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tag.swift; sourceTree = "<group>"; };
+		F8001001008B /* APIResponses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIResponses.swift; sourceTree = "<group>"; };
+		F8001001009B /* APIConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIConfig.swift; sourceTree = "<group>"; };
+		F8001001010B /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
+		F8001001011B /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		F8001001012B /* AuthManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthManager.swift; sourceTree = "<group>"; };
+		F8001001013B /* PlayerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerManager.swift; sourceTree = "<group>"; };
+		F8001001014B /* AuthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthViewModel.swift; sourceTree = "<group>"; };
+		F8001001015B /* LibraryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryViewModel.swift; sourceTree = "<group>"; };
+		F8001001016B /* PlayerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerViewModel.swift; sourceTree = "<group>"; };
+		F8001001017B /* SearchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchViewModel.swift; sourceTree = "<group>"; };
+		F8001001018B /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		F8001001019B /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		F8001001020B /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
+		F8001001021B /* SongsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongsView.swift; sourceTree = "<group>"; };
+		F8001001022B /* AlbumsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumsView.swift; sourceTree = "<group>"; };
+		F8001001023B /* ArtistsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtistsView.swift; sourceTree = "<group>"; };
+		F8001001024B /* FavoritesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesView.swift; sourceTree = "<group>"; };
+		F8001001025B /* TagDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagDetailView.swift; sourceTree = "<group>"; };
+		F8001001026B /* NowPlayingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingView.swift; sourceTree = "<group>"; };
+		F8001001027B /* MiniPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniPlayerView.swift; sourceTree = "<group>"; };
+		F8001001028B /* PlaylistDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistDetailView.swift; sourceTree = "<group>"; };
+		F8001001029B /* SmartPlaylistEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartPlaylistEditor.swift; sourceTree = "<group>"; };
+		F8001001030B /* SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchView.swift; sourceTree = "<group>"; };
+		F8001001031B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F8001001032B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F8001001033B /* Muzakily.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Muzakily.entitlements; sourceTree = "<group>"; };
+		F8001001034B /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F8001000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		F8001000003 = {
+			isa = PBXGroup;
+			children = (
+				F8001000004 /* Muzakily */,
+				F8001000005 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F8001000004 /* Muzakily */ = {
+			isa = PBXGroup;
+			children = (
+				F8001000006 /* App */,
+				F8001000007 /* Models */,
+				F8001000008 /* Views */,
+				F8001000009 /* ViewModels */,
+				F8001000010 /* Services */,
+				F8001000011 /* Resources */,
+			);
+			path = Muzakily;
+			sourceTree = "<group>";
+		};
+		F8001000005 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F8001000001 /* Muzakily.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F8001000006 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				F8001001001B /* MuzakilyApp.swift */,
+				F8001001002B /* Commands.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		F8001000007 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				F8001001003B /* Song.swift */,
+				F8001001004B /* Album.swift */,
+				F8001001005B /* Artist.swift */,
+				F8001001006B /* Playlist.swift */,
+				F8001001007B /* Tag.swift */,
+				F8001001008B /* APIResponses.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		F8001000008 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F8001001018B /* ContentView.swift */,
+				F8001000012 /* Auth */,
+				F8001000013 /* Sidebar */,
+				F8001000014 /* Library */,
+				F8001000015 /* Player */,
+				F8001000016 /* Playlists */,
+				F8001000017 /* Search */,
+				F8001000040 /* Settings */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		F8001000009 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				F8001001014B /* AuthViewModel.swift */,
+				F8001001015B /* LibraryViewModel.swift */,
+				F8001001016B /* PlayerViewModel.swift */,
+				F8001001017B /* SearchViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		F8001000010 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				F8001001009B /* APIConfig.swift */,
+				F8001001010B /* KeychainHelper.swift */,
+				F8001001011B /* APIClient.swift */,
+				F8001001012B /* AuthManager.swift */,
+				F8001001013B /* PlayerManager.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		F8001000011 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F8001001031B /* Assets.xcassets */,
+				F8001001032B /* Info.plist */,
+				F8001001033B /* Muzakily.entitlements */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		F8001000012 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				F8001001019B /* LoginView.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		F8001000013 /* Sidebar */ = {
+			isa = PBXGroup;
+			children = (
+				F8001001020B /* SidebarView.swift */,
+			);
+			path = Sidebar;
+			sourceTree = "<group>";
+		};
+		F8001000014 /* Library */ = {
+			isa = PBXGroup;
+			children = (
+				F8001001021B /* SongsView.swift */,
+				F8001001022B /* AlbumsView.swift */,
+				F8001001023B /* ArtistsView.swift */,
+				F8001001024B /* FavoritesView.swift */,
+				F8001001025B /* TagDetailView.swift */,
+			);
+			path = Library;
+			sourceTree = "<group>";
+		};
+		F8001000015 /* Player */ = {
+			isa = PBXGroup;
+			children = (
+				F8001001026B /* NowPlayingView.swift */,
+				F8001001027B /* MiniPlayerView.swift */,
+			);
+			path = Player;
+			sourceTree = "<group>";
+		};
+		F8001000016 /* Playlists */ = {
+			isa = PBXGroup;
+			children = (
+				F8001001028B /* PlaylistDetailView.swift */,
+				F8001001029B /* SmartPlaylistEditor.swift */,
+			);
+			path = Playlists;
+			sourceTree = "<group>";
+		};
+		F8001000017 /* Search */ = {
+			isa = PBXGroup;
+			children = (
+				F8001001030B /* SearchView.swift */,
+			);
+			path = Search;
+			sourceTree = "<group>";
+		};
+		F8001000040 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				F8001001034B /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F8001000018 /* Muzakily */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F8001000019 /* Build configuration list for PBXNativeTarget "Muzakily" */;
+			buildPhases = (
+				F8001000020 /* Sources */,
+				F8001000002 /* Frameworks */,
+				F8001000021 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Muzakily;
+			productName = Muzakily;
+			productReference = F8001000001 /* Muzakily.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F8001000022 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					F8001000018 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = F8001000023 /* Build configuration list for PBXProject "Muzakily" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = F8001000003;
+			productRefGroup = F8001000005 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F8001000018 /* Muzakily */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F8001000021 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F8001001031A /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F8001000020 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F8001001001A /* MuzakilyApp.swift in Sources */,
+				F8001001002A /* Commands.swift in Sources */,
+				F8001001003A /* Song.swift in Sources */,
+				F8001001004A /* Album.swift in Sources */,
+				F8001001005A /* Artist.swift in Sources */,
+				F8001001006A /* Playlist.swift in Sources */,
+				F8001001007A /* Tag.swift in Sources */,
+				F8001001008A /* APIResponses.swift in Sources */,
+				F8001001009A /* APIConfig.swift in Sources */,
+				F8001001010A /* KeychainHelper.swift in Sources */,
+				F8001001011A /* APIClient.swift in Sources */,
+				F8001001012A /* AuthManager.swift in Sources */,
+				F8001001013A /* PlayerManager.swift in Sources */,
+				F8001001014A /* AuthViewModel.swift in Sources */,
+				F8001001015A /* LibraryViewModel.swift in Sources */,
+				F8001001016A /* PlayerViewModel.swift in Sources */,
+				F8001001017A /* SearchViewModel.swift in Sources */,
+				F8001001018A /* ContentView.swift in Sources */,
+				F8001001019A /* LoginView.swift in Sources */,
+				F8001001020A /* SidebarView.swift in Sources */,
+				F8001001021A /* SongsView.swift in Sources */,
+				F8001001022A /* AlbumsView.swift in Sources */,
+				F8001001023A /* ArtistsView.swift in Sources */,
+				F8001001024A /* FavoritesView.swift in Sources */,
+				F8001001025A /* TagDetailView.swift in Sources */,
+				F8001001026A /* NowPlayingView.swift in Sources */,
+				F8001001027A /* MiniPlayerView.swift in Sources */,
+				F8001001028A /* PlaylistDetailView.swift in Sources */,
+				F8001001029A /* SmartPlaylistEditor.swift in Sources */,
+				F8001001030A /* SearchView.swift in Sources */,
+				F8001001034A /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		F8001000024 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		F8001000025 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		F8001000026 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Muzakily/Resources/Muzakily.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
+				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
+				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
+				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
+				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
+				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
+				ENABLE_RESOURCE_ACCESS_USB = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Muzakily/Resources/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.muzakily.macos;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		F8001000027 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Muzakily/Resources/Muzakily.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
+				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
+				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
+				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
+				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
+				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
+				ENABLE_RESOURCE_ACCESS_USB = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Muzakily/Resources/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.muzakily.macos;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F8001000019 /* Build configuration list for PBXNativeTarget "Muzakily" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F8001000026 /* Debug */,
+				F8001000027 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F8001000023 /* Build configuration list for PBXProject "Muzakily" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F8001000024 /* Debug */,
+				F8001000025 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F8001000022 /* Project object */;
+}
