@@ -16,7 +16,7 @@ MuzakilyMac is a native macOS music streaming app built with SwiftUI. It connect
 ```
 Muzakily/
 ├── App/
-│   ├── MuzakilyApp.swift          # App entry point with WindowGroup and MenuBarExtra
+│   ├── MuzakilyApp.swift          # App entry point with WindowGroup, MenuBarExtra, SwiftData
 │   └── Commands.swift             # Menu bar commands and keyboard shortcuts
 ├── Models/
 │   ├── Song.swift                 # Song model with album/artist relationships
@@ -24,6 +24,12 @@ Muzakily/
 │   ├── Artist.swift               # Artist model
 │   ├── Playlist.swift             # Playlist model (supports smart playlists)
 │   ├── Tag.swift                  # Tag model for song organization
+│   ├── SmartFolder.swift          # Hierarchical smart folder model
+│   ├── DownloadedSong.swift       # SwiftData model for offline downloads
+│   ├── LocalSong.swift            # SwiftData model for local library files
+│   ├── SyncProfile.swift          # SwiftData model for device sync profiles
+│   ├── Device.swift               # Multi-device remote control model
+│   ├── AdminModels.swift          # Library scan status models
 │   └── APIResponses.swift         # API response wrappers, pagination, errors
 ├── Views/
 │   ├── ContentView.swift          # Main navigation container
@@ -35,32 +41,53 @@ Muzakily/
 │   │   ├── ArtistsView.swift      # Artist list/grid
 │   │   ├── FavoritesView.swift    # Favorited songs
 │   │   └── TagDetailView.swift    # Songs filtered by tag
+│   ├── SmartFolders/
+│   │   └── SmartFolderSongsView.swift  # Songs in smart folder
+│   ├── Downloads/
+│   │   ├── DownloadsView.swift    # Downloaded songs list
+│   │   └── DownloadButton.swift   # Reusable download component
 │   ├── Player/
 │   │   ├── NowPlayingView.swift   # Full-screen player modal
-│   │   └── MiniPlayerView.swift   # Bottom bar mini player
+│   │   ├── MiniPlayerView.swift   # Bottom bar mini player
+│   │   └── DevicePickerView.swift # Multi-device selection
 │   ├── Playlists/
 │   │   ├── PlaylistDetailView.swift
 │   │   └── SmartPlaylistEditor.swift
 │   ├── Search/
 │   │   └── SearchView.swift       # Global search results
 │   ├── Settings/
-│   │   └── SettingsView.swift
+│   │   ├── SettingsView.swift
+│   │   ├── LocalLibrarySettingsView.swift  # Local folder picker
+│   │   ├── DeviceSyncSettingsView.swift    # Sync profile config
+│   │   └── AdminSettingsView.swift         # Library scan controls
+│   ├── Sync/
+│   │   └── SyncProgressView.swift # Device sync progress
+│   ├── Upload/
+│   │   └── UploadView.swift       # Admin file upload
 │   └── Sidebar/
 │       └── SidebarView.swift      # Navigation sidebar
 ├── ViewModels/
 │   ├── AuthViewModel.swift
 │   ├── LibraryViewModel.swift     # Manages songs, albums, artists, playlists, tags
 │   ├── PlayerViewModel.swift      # UI state for player views
-│   └── SearchViewModel.swift      # Search state and debouncing
+│   ├── SearchViewModel.swift      # Search state and debouncing
+│   └── AdminViewModel.swift       # Library scan operations
 ├── Services/
 │   ├── APIConfig.swift            # API endpoints and configuration
 │   ├── APIClient.swift            # Network layer (actor-based)
 │   ├── AuthManager.swift          # Authentication state (singleton)
-│   ├── PlayerManager.swift        # Audio playback (AVPlayer, singleton)
-│   └── KeychainHelper.swift       # Secure token/credentials storage
+│   ├── PlayerManager.swift        # Audio playback with local file priority
+│   ├── KeychainHelper.swift       # Secure token/credentials storage
+│   ├── DownloadManager.swift      # Background download handling
+│   ├── LocalLibraryManager.swift  # Local folder scanning
+│   ├── DeviceSyncManager.swift    # Portable player sync
+│   ├── AudioTranscoder.swift      # MP3 transcoding
+│   ├── RemoteControlManager.swift # WebSocket device control
+│   ├── HandoffManager.swift       # iOS Handoff via NSUserActivity
+│   └── UploadManager.swift        # Multipart file upload
 └── Resources/
-    ├── Info.plist
-    ├── Muzakily.entitlements
+    ├── Info.plist                 # Includes NSUserActivityTypes
+    ├── Muzakily.entitlements      # File access, bookmarks, USB
     └── Assets.xcassets/
 ```
 
@@ -70,6 +97,13 @@ Muzakily/
 - `AuthManager.shared` - Authentication state, login/logout
 - `PlayerManager.shared` - Audio playback, queue management
 - `APIClient.shared` - Network requests (actor for thread safety)
+- `DownloadManager.shared` - Offline downloads with SwiftData
+- `LocalLibraryManager.shared` - Local folder scanning
+- `DeviceSyncManager.shared` - Portable player sync
+- `RemoteControlManager.shared` - Multi-device control
+- `HandoffManager.shared` - iOS Handoff
+- `UploadManager.shared` - Admin file uploads
+- `AudioTranscoder.shared` - MP3 transcoding
 
 ### ViewModels
 - Created as `@StateObject` in views
@@ -105,13 +139,21 @@ ContentView()
 | `/songs` | GET | Paginated song list |
 | `/songs/{id}` | GET | Single song details |
 | `/songs/{id}/stream` | GET | Get streaming URL |
+| `/songs/{id}/download` | GET | Download song file |
+| `/songs/upload` | POST | Upload audio file (admin) |
 | `/albums` | GET | Paginated album list |
 | `/artists` | GET | Paginated artist list |
 | `/playlists` | GET/POST | List/create playlists |
-| `/playlists/{id}/songs` | GET/POST/DELETE | Manage playlist songs |
+| `/playlists/{id}/songs` | GET/POST/DELETE | Manage playlist songs (paginated) |
 | `/tags` | GET | List all tags |
 | `/favorites` | GET/POST/DELETE | Manage favorites |
 | `/search` | GET | Full-text search |
+| `/smart-folders` | GET | Hierarchical smart folders |
+| `/smart-folders/{id}/songs` | GET | Songs in smart folder |
+| `/devices` | GET/POST/DELETE | Device registration |
+| `/devices/commands` | POST | Send remote commands |
+| `/admin/library/scan` | POST | Trigger library scan |
+| `/admin/library/scan/status` | GET | Scan progress |
 
 ### Request Pattern
 ```swift
@@ -160,11 +202,49 @@ struct Song: Identifiable, Codable, Hashable {
 - Playlist contains Songs (via playlist_songs pivot)
 - Playlist can be "smart" with rules for dynamic content
 
+### Playlist
+```swift
+struct Playlist: Identifiable, Codable, Hashable {
+    let id: String
+    let name: String
+    let slug: String?
+    let description: String?
+    let cover: String?              // URL string
+    let isSmart: Bool               // is_smart in JSON
+    let rules: [SmartPlaylistRuleGroup]?
+    let songCount: Int?             // song_count in JSON
+    let totalLength: Double?        // total_length in JSON (seconds)
+    let createdAt: String?          // created_at in JSON
+    let updatedAt: String?          // updated_at in JSON
+}
+```
+
+### Playlist Songs Pagination
+All paginated endpoints use Laravel's standard pagination format:
+
+**Request:** `GET /playlists/{id}/songs?page=1&per_page=100`
+
+**Response meta:**
+```json
+{
+  "meta": {
+    "current_page": 1,
+    "from": 1,
+    "last_page": 3,
+    "per_page": 100,
+    "to": 100,
+    "total": 250
+  }
+}
+```
+
+Use `PaginationMeta` from `APIResponses.swift` to decode. Max `per_page` is 500.
+
 ## UI Components
 
 ### Navigation
 - `NavigationSplitView` with sidebar and detail
-- Sidebar sections: Songs, Albums, Artists, Favorites, Playlists, Tags
+- Sidebar sections: Songs, Albums, Artists, Favorites, Downloads, Upload (admin), Playlists, Smart Folders, Tags
 
 ### Mini Player
 - Fixed at bottom when song is playing
@@ -233,7 +313,7 @@ Full implementation plan with API details, Swift code examples, and macOS-specif
 ## Current Implementation Status
 
 **Implemented:**
-- Authentication (login/logout)
+- Authentication (login/logout) with `isAdmin` user property
 - Song/Album/Artist browsing with pagination
 - Playlist management (create, delete, add/remove songs)
 - Tag browsing
@@ -244,18 +324,18 @@ Full implementation plan with API details, Swift code examples, and macOS-specif
 - Menu bar mini player
 - Search with debouncing
 - Keyboard shortcuts
+- **Smart Folders** - Hierarchical browsing with OutlineGroup
+- **Offline Downloads** - SwiftData persistence, background downloads, download context menu
+- **Local Library Cache** - Folder scanning, metadata extraction, song matching
+- **Portable Audio Player Sync** - Volume detection, file copying, M3U generation, MP3 transcoding
+- **Multi-Device Remote Control** - WebSocket-based device registration and command handling
+- **Handoff with iOS** - NSUserActivity for now playing state
+- **File Upload** - Admin-only multipart upload with drag-drop
+- **Admin Features** - Library scan trigger and status monitoring
 
 **Not Yet Implemented (from design doc):**
-- Smart Folders browsing
 - Smart Playlists with rule builder UI
-- Offline downloads
-- Local library cache
-- Portable audio player sync
-- Device sync (multi-device remote control)
 - Touch Bar support
-- Handoff with iOS
-- File upload
-- Admin features
 
 ## Code Style Notes
 
