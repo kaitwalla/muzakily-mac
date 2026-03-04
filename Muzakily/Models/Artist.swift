@@ -1,31 +1,47 @@
 import Foundation
 
 struct Artist: Identifiable, Codable, Hashable {
-    let id: Int
+    let id: String
     let name: String
+    let image: String?
     let bio: String?
-    let imagePath: String?
-    let songCount: Int?
     let albumCount: Int?
+    let songCount: Int?
+    let musicbrainzId: String?
     let createdAt: String?
     let updatedAt: String?
 
-    // Relationships
-    let albums: [Album]?
-    let songs: [Song]?
-
     enum CodingKeys: String, CodingKey {
-        case id, name, bio, albums, songs
-        case imagePath = "image_path"
-        case songCount = "song_count"
+        case id, name, image, bio
         case albumCount = "album_count"
+        case songCount = "song_count"
+        case musicbrainzId = "musicbrainz_id"
         case createdAt = "created_at"
         case updatedAt = "updated_at"
     }
 
     var imageURL: URL? {
-        guard imagePath != nil else { return nil }
-        return URL(string: "\(APIConfig.baseURL)/artists/\(id)/image")
+        guard let image = image else { return nil }
+        let url = URL(string: image)
+        #if DEBUG
+        if url == nil { print("[Artist] Malformed image URL: \(image)") }
+        #endif
+        return url
+    }
+}
+
+extension Artist {
+    /// Convenience initializer for creating placeholder artists
+    init(id: String, name: String) {
+        self.id = id
+        self.name = name
+        self.image = nil
+        self.bio = nil
+        self.albumCount = nil
+        self.songCount = nil
+        self.musicbrainzId = nil
+        self.createdAt = nil
+        self.updatedAt = nil
     }
 }
 

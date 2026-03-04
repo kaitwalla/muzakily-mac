@@ -27,7 +27,10 @@ struct FavoritesView: View {
 
             Divider()
 
-            if libraryVM.favorites.isEmpty {
+            if libraryVM.isLoadingSongs {
+                ProgressView("Loading...")
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else if libraryVM.favorites.isEmpty {
                 emptyState
             } else {
                 favoritesList
@@ -35,7 +38,9 @@ struct FavoritesView: View {
         }
         .background(Color(.windowBackgroundColor))
         .task {
-            await libraryVM.loadFavorites()
+            if libraryVM.songs.isEmpty {
+                await libraryVM.loadSongs()
+            }
         }
     }
 
@@ -59,12 +64,7 @@ struct FavoritesView: View {
     private var favoritesList: some View {
         Table(libraryVM.favorites, selection: $selectedSongs) {
             TableColumn("Title") { song in
-                HStack {
-                    Image(systemName: "heart.fill")
-                        .foregroundColor(.red)
-                        .font(.caption)
-                    Text(song.title)
-                }
+                Text(song.title)
             }
             .width(min: 200)
 
@@ -73,6 +73,15 @@ struct FavoritesView: View {
 
             TableColumn("Album", value: \.displayAlbum)
                 .width(min: 120)
+
+            TableColumn("Favorite") { song in
+                // Always true in favorites list, but kept for visual consistency
+                Image(systemName: "heart.fill")
+                    .foregroundStyle(.red)
+                    .font(.caption)
+                    .accessibilityLabel("Favorite")
+            }
+            .width(24)
 
             TableColumn("Duration") { song in
                 Text(song.formattedDuration)

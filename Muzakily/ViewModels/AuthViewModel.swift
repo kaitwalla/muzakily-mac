@@ -12,8 +12,8 @@ class AuthViewModel: ObservableObject {
 
     private let authManager: AuthManager
 
-    init(authManager: AuthManager = .shared) {
-        self.authManager = authManager
+    init(authManager: AuthManager? = nil) {
+        self.authManager = authManager ?? AuthManager.shared
 
         // Load saved server URL
         if let savedURL = KeychainHelper.shared.getBaseURL() {

@@ -2,12 +2,20 @@ import SwiftUI
 
 struct PlaylistDetailView: View {
     let playlist: Playlist
+    let initialSongs: [Song]
     @EnvironmentObject var libraryVM: LibraryViewModel
     @EnvironmentObject var playerVM: PlayerViewModel
 
     @State private var fullPlaylist: Playlist?
-    @State private var isLoading = true
+    @State private var songs: [Song]
+    @State private var isLoading = false
     @State private var selectedSongs: Set<Song.ID> = []
+
+    init(playlist: Playlist, initialSongs: [Song]) {
+        self.playlist = playlist
+        self.initialSongs = initialSongs
+        _songs = State(initialValue: initialSongs)
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -37,11 +45,20 @@ struct PlaylistDetailView: View {
                     }
 
                     HStack(spacing: 16) {
-                        if let count = fullPlaylist?.songCount ?? playlist.songCount {
-                            Text("\(count) songs")
-                                .foregroundColor(.secondary)
-                        }
-                        if let duration = fullPlaylist?.formattedDuration ?? playlist.formattedDuration {
+                        // For smart playlists, use actual song count from local evaluation
+                        let songCount = playlist.isSmart ? songs.count : (fullPlaylist?.songCount ?? playlist.songCount ?? 0)
+                        Text("\(songCount) songs")
+                            .foregroundColor(.secondary)
+
+                        // For smart playlists, calculate duration from actual matched songs
+                        let duration: String = {
+                            if playlist.isSmart {
+                                let totalSeconds = songs.reduce(0.0) { $0 + $1.length }
+                                return Playlist.formatDuration(totalSeconds)
+                            }
+                            return fullPlaylist?.formattedDuration ?? playlist.formattedDuration
+                        }()
+                        if !duration.isEmpty {
                             Text(duration)
                                 .foregroundColor(.secondary)
                         }
@@ -49,27 +66,23 @@ struct PlaylistDetailView: View {
 
                     HStack(spacing: 12) {
                         Button {
-                            if let songs = fullPlaylist?.songs {
-                                Task {
-                                    await playerVM.play(songs: songs)
-                                }
+                            Task {
+                                await playerVM.play(songs: songs)
                             }
                         } label: {
                             Label("Play", systemImage: "play.fill")
                         }
                         .buttonStyle(.borderedProminent)
-                        .disabled(fullPlaylist?.songs?.isEmpty ?? true)
+                        .disabled(songs.isEmpty)
 
                         Button {
-                            if let songs = fullPlaylist?.songs?.shuffled() {
-                                Task {
-                                    await playerVM.play(songs: songs)
-                                }
+                            Task {
+                                await playerVM.play(songs: songs.shuffled())
                             }
                         } label: {
                             Label("Shuffle", systemImage: "shuffle")
                         }
-                        .disabled(fullPlaylist?.songs?.isEmpty ?? true)
+                        .disabled(songs.isEmpty)
                     }
                 }
 
@@ -83,7 +96,7 @@ struct PlaylistDetailView: View {
             if isLoading {
                 ProgressView()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else if let songs = fullPlaylist?.songs, !songs.isEmpty {
+            } else if !songs.isEmpty {
                 songTable(songs: songs)
             } else {
                 emptyState
@@ -91,8 +104,24 @@ struct PlaylistDetailView: View {
         }
         .background(Color(.windowBackgroundColor))
         .task {
+            // For regular playlists, refresh from API in background
+            // Smart playlists use local evaluation, so no API call needed
+            if !playlist.isSmart {
+                let refreshed = await libraryVM.refreshPlaylistSongs(playlist.id)
+                if refreshed != songs {
+                    songs = refreshed
+                }
+            }
+
+            // Fetch full playlist metadata
             fullPlaylist = await libraryVM.getPlaylist(playlist.id)
-            isLoading = false
+        }
+        .onChange(of: libraryVM.songs) { _, _ in
+            // Update playlist songs when library syncs
+            let updated = libraryVM.getPlaylistSongs(for: playlist)
+            if updated != songs {
+                songs = updated
+            }
         }
     }
 
@@ -110,7 +139,7 @@ struct PlaylistDetailView: View {
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
                     )
-                    Image(systemName: playlist.isSmart ? "gearshape" : "music.note.list")
+                    Image(systemName: playlist.isSmart ? "bolt.fill" : "music.note.list")
                         .font(.largeTitle)
                         .foregroundColor(.white)
                 }
@@ -159,6 +188,15 @@ struct PlaylistDetailView: View {
             TableColumn("Album", value: \.displayAlbum)
                 .width(min: 120)
 
+            TableColumn("") { song in
+                if song.isFavorite {
+                    Image(systemName: "heart.fill")
+                        .foregroundColor(.red)
+                        .font(.caption)
+                }
+            }
+            .width(24)
+
             TableColumn("Duration") { song in
                 Text(song.formattedDuration)
                     .monospacedDigit()
@@ -183,10 +221,10 @@ struct PlaylistDetailView: View {
 
                     Button("Remove from Playlist", role: .destructive) {
                         Task {
-                            for song in selectedSongsList {
-                                await libraryVM.removeSongFromPlaylist(playlist.id, songId: song.id)
-                            }
-                            fullPlaylist = await libraryVM.getPlaylist(playlist.id)
+                            let idsToRemove = selectedSongsList.map { $0.id }
+                            await libraryVM.removeSongsFromPlaylist(playlist.id, songIds: idsToRemove)
+                            self.songs = await libraryVM.refreshPlaylistSongs(playlist.id)
+                            self.fullPlaylist = await libraryVM.getPlaylist(playlist.id)
                         }
                     }
                 }
@@ -203,19 +241,22 @@ struct PlaylistDetailView: View {
 }
 
 #Preview {
-    PlaylistDetailView(playlist: Playlist(
-        id: 1,
-        name: "My Playlist",
-        description: "A great playlist",
-        coverPath: nil,
-        isSmart: false,
-        rules: nil,
-        songCount: 10,
-        totalDuration: 3600,
-        createdAt: nil,
-        updatedAt: nil,
-        songs: nil
-    ))
+    PlaylistDetailView(
+        playlist: Playlist(
+            id: "1",
+            name: "My Playlist",
+            slug: "my-playlist",
+            description: "A great playlist",
+            cover: nil,
+            isSmart: false,
+            rules: nil,
+            songCount: 10,
+            totalLength: 3600,
+            createdAt: nil,
+            updatedAt: nil
+        ),
+        initialSongs: []
+    )
     .environmentObject(LibraryViewModel())
     .environmentObject(PlayerViewModel())
 }

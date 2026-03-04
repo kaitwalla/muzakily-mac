@@ -39,6 +39,43 @@
 		F8001001030A /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001030B /* SearchView.swift */; };
 		F8001001031A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F8001001031B /* Assets.xcassets */; };
 		F8001001034A /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001034B /* SettingsView.swift */; };
+		F8001001099B /* SongTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8001001099A /* SongTableView.swift */; };
+		F8002001001A /* AdminModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8002001001B /* AdminModels.swift */; };
+		F8002001002A /* Remote.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8002001002B /* Remote.swift */; };
+		F8002001003A /* DownloadedSong.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8002001003B /* DownloadedSong.swift */; };
+		F8002001004A /* LocalSong.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8002001004B /* LocalSong.swift */; };
+		F8002001005A /* SyncProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8002001005B /* SyncProfile.swift */; };
+		F8002001006A /* AudioTranscoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8002001006B /* AudioTranscoder.swift */; };
+		F8002001007A /* DeviceSyncManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8002001007B /* DeviceSyncManager.swift */; };
+		F8002001008A /* DownloadManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8002001008B /* DownloadManager.swift */; };
+		F8002001009A /* ErrorLogManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8002001009B /* ErrorLogManager.swift */; };
+		F8002001010A /* HandoffManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8002001010B /* HandoffManager.swift */; };
+		F8002001011A /* LocalLibraryManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8002001011B /* LocalLibraryManager.swift */; };
+		F8002001012A /* RemoteControlManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8002001012B /* RemoteControlManager.swift */; };
+		F8002001013A /* UploadManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8002001013B /* UploadManager.swift */; };
+		F8002001014A /* AdminViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8002001014B /* AdminViewModel.swift */; };
+		F8002001015A /* DownloadButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8002001015B /* DownloadButton.swift */; };
+		F8002001016A /* DownloadsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8002001016B /* DownloadsView.swift */; };
+		F8002001017A /* RemotePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8002001017B /* RemotePickerView.swift */; };
+		F8002001018A /* AdminSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8002001018B /* AdminSettingsView.swift */; };
+		F8002001019A /* DeviceSyncSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8002001019B /* DeviceSyncSettingsView.swift */; };
+		F8002001020A /* ErrorLogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8002001020B /* ErrorLogView.swift */; };
+		F8002001021A /* LocalLibrarySettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8002001021B /* LocalLibrarySettingsView.swift */; };
+		F8002001022A /* SyncProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8002001022B /* SyncProgressView.swift */; };
+		F8002001023A /* UploadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8002001023B /* UploadView.swift */; };
+		F8002001024A /* CachedLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8002001024B /* CachedLibrary.swift */; };
+		F8002001025A /* LibraryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8002001025B /* LibraryStore.swift */; };
+		F8003001001A /* PusherSwift in Frameworks */ = {isa = PBXBuildFile; productRef = F8003001001B /* PusherSwift */; };
+		F8003001026A /* CachedStreamingSong.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8003001026B /* CachedStreamingSong.swift */; };
+		F8003001027A /* StreamingCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8003001027B /* StreamingCache.swift */; };
+		F8003001028A /* StreamingCacheSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8003001028B /* StreamingCacheSettingsView.swift */; };
+		F8003001029A /* AudioQualitySettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8003001029B /* AudioQualitySettings.swift */; };
+		F8003001030A /* AudioQualitySettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8003001030B /* AudioQualitySettingsView.swift */; };
+		F8003001031A /* BackgroundSyncActor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8003001031B /* BackgroundSyncActor.swift */; };
+		F8405719BC7149FD9CF774EA /* SongUpdateRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8BAF2DFD98C8A2474FEB3D7 /* SongUpdateRequest.swift */; };
+		F8A3635942100FA042432253 /* MetadataFieldRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F89F5EE3C95FC2C0D44B5439 /* MetadataFieldRow.swift */; };
+		F8C091389EE0DA322B4B2073 /* SongMetadataEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F80D2E48846DA67A2D7BA3A9 /* SongMetadataEditor.swift */; };
+		F8FA203057B2AA20A00D1900 /* TagSelector.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8C2EB1C55B0599B36238963 /* TagSelector.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -77,6 +114,42 @@
 		F8001001032B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		F8001001033B /* Muzakily.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Muzakily.entitlements; sourceTree = "<group>"; };
 		F8001001034B /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		F8001001099A /* SongTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongTableView.swift; sourceTree = "<group>"; };
+		F8002001001B /* AdminModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminModels.swift; sourceTree = "<group>"; };
+		F8002001002B /* Remote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Remote.swift; sourceTree = "<group>"; };
+		F8002001003B /* DownloadedSong.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadedSong.swift; sourceTree = "<group>"; };
+		F8002001004B /* LocalSong.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalSong.swift; sourceTree = "<group>"; };
+		F8002001005B /* SyncProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncProfile.swift; sourceTree = "<group>"; };
+		F8002001006B /* AudioTranscoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioTranscoder.swift; sourceTree = "<group>"; };
+		F8002001007B /* DeviceSyncManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceSyncManager.swift; sourceTree = "<group>"; };
+		F8002001008B /* DownloadManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadManager.swift; sourceTree = "<group>"; };
+		F8002001009B /* ErrorLogManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorLogManager.swift; sourceTree = "<group>"; };
+		F8002001010B /* HandoffManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandoffManager.swift; sourceTree = "<group>"; };
+		F8002001011B /* LocalLibraryManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalLibraryManager.swift; sourceTree = "<group>"; };
+		F8002001012B /* RemoteControlManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteControlManager.swift; sourceTree = "<group>"; };
+		F8002001013B /* UploadManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UploadManager.swift; sourceTree = "<group>"; };
+		F8002001014B /* AdminViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminViewModel.swift; sourceTree = "<group>"; };
+		F8002001015B /* DownloadButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadButton.swift; sourceTree = "<group>"; };
+		F8002001016B /* DownloadsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadsView.swift; sourceTree = "<group>"; };
+		F8002001017B /* RemotePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemotePickerView.swift; sourceTree = "<group>"; };
+		F8002001018B /* AdminSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminSettingsView.swift; sourceTree = "<group>"; };
+		F8002001019B /* DeviceSyncSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceSyncSettingsView.swift; sourceTree = "<group>"; };
+		F8002001020B /* ErrorLogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorLogView.swift; sourceTree = "<group>"; };
+		F8002001021B /* LocalLibrarySettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalLibrarySettingsView.swift; sourceTree = "<group>"; };
+		F8002001022B /* SyncProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncProgressView.swift; sourceTree = "<group>"; };
+		F8002001023B /* UploadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UploadView.swift; sourceTree = "<group>"; };
+		F8002001024B /* CachedLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CachedLibrary.swift; sourceTree = "<group>"; };
+		F8002001025B /* LibraryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryStore.swift; sourceTree = "<group>"; };
+		F8003001026B /* CachedStreamingSong.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CachedStreamingSong.swift; sourceTree = "<group>"; };
+		F8003001027B /* StreamingCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamingCache.swift; sourceTree = "<group>"; };
+		F8003001028B /* StreamingCacheSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamingCacheSettingsView.swift; sourceTree = "<group>"; };
+		F8003001029B /* AudioQualitySettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioQualitySettings.swift; sourceTree = "<group>"; };
+		F8003001030B /* AudioQualitySettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioQualitySettingsView.swift; sourceTree = "<group>"; };
+		F8003001031B /* BackgroundSyncActor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundSyncActor.swift; sourceTree = "<group>"; };
+		F80D2E48846DA67A2D7BA3A9 /* SongMetadataEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongMetadataEditor.swift; sourceTree = "<group>"; };
+		F89F5EE3C95FC2C0D44B5439 /* MetadataFieldRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetadataFieldRow.swift; sourceTree = "<group>"; };
+		F8BAF2DFD98C8A2474FEB3D7 /* SongUpdateRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongUpdateRequest.swift; sourceTree = "<group>"; };
+		F8C2EB1C55B0599B36238963 /* TagSelector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagSelector.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -84,6 +157,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F8003001001A /* PusherSwift in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -137,6 +211,14 @@
 				F8001001006B /* Playlist.swift */,
 				F8001001007B /* Tag.swift */,
 				F8001001008B /* APIResponses.swift */,
+				F8002001001B /* AdminModels.swift */,
+				F8002001002B /* Remote.swift */,
+				F8002001003B /* DownloadedSong.swift */,
+				F8002001004B /* LocalSong.swift */,
+				F8002001005B /* SyncProfile.swift */,
+				F8002001024B /* CachedLibrary.swift */,
+				F8003001026B /* CachedStreamingSong.swift */,
+				F8BAF2DFD98C8A2474FEB3D7 /* SongUpdateRequest.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -152,6 +234,10 @@
 				F8001000016 /* Playlists */,
 				F8001000017 /* Search */,
 				F8001000040 /* Settings */,
+				F8002000041 /* Downloads */,
+				F8002000042 /* Sync */,
+				F8002000043 /* Upload */,
+				F898733FE6CD6F981388430D /* Metadata */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -163,6 +249,7 @@
 				F8001001015B /* LibraryViewModel.swift */,
 				F8001001016B /* PlayerViewModel.swift */,
 				F8001001017B /* SearchViewModel.swift */,
+				F8002001014B /* AdminViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -175,6 +262,18 @@
 				F8001001011B /* APIClient.swift */,
 				F8001001012B /* AuthManager.swift */,
 				F8001001013B /* PlayerManager.swift */,
+				F8002001006B /* AudioTranscoder.swift */,
+				F8002001007B /* DeviceSyncManager.swift */,
+				F8002001008B /* DownloadManager.swift */,
+				F8002001009B /* ErrorLogManager.swift */,
+				F8002001010B /* HandoffManager.swift */,
+				F8002001011B /* LocalLibraryManager.swift */,
+				F8002001012B /* RemoteControlManager.swift */,
+				F8002001013B /* UploadManager.swift */,
+				F8002001025B /* LibraryStore.swift */,
+				F8003001027B /* StreamingCache.swift */,
+				F8003001029B /* AudioQualitySettings.swift */,
+				F8003001031B /* BackgroundSyncActor.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -209,6 +308,7 @@
 			isa = PBXGroup;
 			children = (
 				F8001001021B /* SongsView.swift */,
+				F8001001099A /* SongTableView.swift */,
 				F8001001022B /* AlbumsView.swift */,
 				F8001001023B /* ArtistsView.swift */,
 				F8001001024B /* FavoritesView.swift */,
@@ -222,6 +322,7 @@
 			children = (
 				F8001001026B /* NowPlayingView.swift */,
 				F8001001027B /* MiniPlayerView.swift */,
+				F8002001017B /* RemotePickerView.swift */,
 			);
 			path = Player;
 			sourceTree = "<group>";
@@ -247,8 +348,49 @@
 			isa = PBXGroup;
 			children = (
 				F8001001034B /* SettingsView.swift */,
+				F8002001018B /* AdminSettingsView.swift */,
+				F8002001019B /* DeviceSyncSettingsView.swift */,
+				F8002001020B /* ErrorLogView.swift */,
+				F8002001021B /* LocalLibrarySettingsView.swift */,
+				F8003001028B /* StreamingCacheSettingsView.swift */,
+				F8003001030B /* AudioQualitySettingsView.swift */,
 			);
 			path = Settings;
+			sourceTree = "<group>";
+		};
+		F8002000041 /* Downloads */ = {
+			isa = PBXGroup;
+			children = (
+				F8002001015B /* DownloadButton.swift */,
+				F8002001016B /* DownloadsView.swift */,
+			);
+			path = Downloads;
+			sourceTree = "<group>";
+		};
+		F8002000042 /* Sync */ = {
+			isa = PBXGroup;
+			children = (
+				F8002001022B /* SyncProgressView.swift */,
+			);
+			path = Sync;
+			sourceTree = "<group>";
+		};
+		F8002000043 /* Upload */ = {
+			isa = PBXGroup;
+			children = (
+				F8002001023B /* UploadView.swift */,
+			);
+			path = Upload;
+			sourceTree = "<group>";
+		};
+		F898733FE6CD6F981388430D /* Metadata */ = {
+			isa = PBXGroup;
+			children = (
+				F89F5EE3C95FC2C0D44B5439 /* MetadataFieldRow.swift */,
+				F8C2EB1C55B0599B36238963 /* TagSelector.swift */,
+				F80D2E48846DA67A2D7BA3A9 /* SongMetadataEditor.swift */,
+			);
+			path = Metadata;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -267,6 +409,9 @@
 			dependencies = (
 			);
 			name = Muzakily;
+			packageProductDependencies = (
+				F8003001001B /* PusherSwift */,
+			);
 			productName = Muzakily;
 			productReference = F8001000001 /* Muzakily.app */;
 			productType = "com.apple.product-type.application";
@@ -295,6 +440,9 @@
 				Base,
 			);
 			mainGroup = F8001000003;
+			packageReferences = (
+				F8003001002A /* XCRemoteSwiftPackageReference "pusher-websocket-swift" */,
+			);
 			productRefGroup = F8001000005 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -341,6 +489,7 @@
 				F8001001019A /* LoginView.swift in Sources */,
 				F8001001020A /* SidebarView.swift in Sources */,
 				F8001001021A /* SongsView.swift in Sources */,
+				F8001001099B /* SongTableView.swift in Sources */,
 				F8001001022A /* AlbumsView.swift in Sources */,
 				F8001001023A /* ArtistsView.swift in Sources */,
 				F8001001024A /* FavoritesView.swift in Sources */,
@@ -351,6 +500,41 @@
 				F8001001029A /* SmartPlaylistEditor.swift in Sources */,
 				F8001001030A /* SearchView.swift in Sources */,
 				F8001001034A /* SettingsView.swift in Sources */,
+				F8002001001A /* AdminModels.swift in Sources */,
+				F8002001002A /* Remote.swift in Sources */,
+				F8002001003A /* DownloadedSong.swift in Sources */,
+				F8002001004A /* LocalSong.swift in Sources */,
+				F8002001005A /* SyncProfile.swift in Sources */,
+				F8002001006A /* AudioTranscoder.swift in Sources */,
+				F8002001007A /* DeviceSyncManager.swift in Sources */,
+				F8002001008A /* DownloadManager.swift in Sources */,
+				F8002001009A /* ErrorLogManager.swift in Sources */,
+				F8002001010A /* HandoffManager.swift in Sources */,
+				F8002001011A /* LocalLibraryManager.swift in Sources */,
+				F8002001012A /* RemoteControlManager.swift in Sources */,
+				F8002001013A /* UploadManager.swift in Sources */,
+				F8002001014A /* AdminViewModel.swift in Sources */,
+				F8002001015A /* DownloadButton.swift in Sources */,
+				F8002001016A /* DownloadsView.swift in Sources */,
+				F8002001017A /* RemotePickerView.swift in Sources */,
+				F8002001018A /* AdminSettingsView.swift in Sources */,
+				F8002001019A /* DeviceSyncSettingsView.swift in Sources */,
+				F8002001020A /* ErrorLogView.swift in Sources */,
+				F8002001021A /* LocalLibrarySettingsView.swift in Sources */,
+				F8002001022A /* SyncProgressView.swift in Sources */,
+				F8002001023A /* UploadView.swift in Sources */,
+				F8002001024A /* CachedLibrary.swift in Sources */,
+				F8002001025A /* LibraryStore.swift in Sources */,
+				F8003001026A /* CachedStreamingSong.swift in Sources */,
+				F8003001027A /* StreamingCache.swift in Sources */,
+				F8003001028A /* StreamingCacheSettingsView.swift in Sources */,
+				F8003001029A /* AudioQualitySettings.swift in Sources */,
+				F8003001030A /* AudioQualitySettingsView.swift in Sources */,
+				F8003001031A /* BackgroundSyncActor.swift in Sources */,
+				F8405719BC7149FD9CF774EA /* SongUpdateRequest.swift in Sources */,
+				F8A3635942100FA042432253 /* MetadataFieldRow.swift in Sources */,
+				F8FA203057B2AA20A00D1900 /* TagSelector.swift in Sources */,
+				F8C091389EE0DA322B4B2073 /* SongMetadataEditor.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -488,9 +672,10 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 7;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = PNKZN48WK4;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = YES;
@@ -529,9 +714,10 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 7;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = PNKZN48WK4;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = YES;
@@ -583,6 +769,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		F8003001002A /* XCRemoteSwiftPackageReference "pusher-websocket-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pusher/pusher-websocket-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 10.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		F8003001001B /* PusherSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F8003001002A /* XCRemoteSwiftPackageReference "pusher-websocket-swift" */;
+			productName = PusherSwift;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = F8001000022 /* Project object */;
 }

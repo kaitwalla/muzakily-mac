@@ -57,6 +57,7 @@ Muzakily/
 │   │   └── SearchView.swift       # Global search results
 │   ├── Settings/
 │   │   ├── SettingsView.swift
+│   │   ├── AudioQualitySettingsView.swift  # Streaming/download quality
 │   │   ├── LocalLibrarySettingsView.swift  # Local folder picker
 │   │   ├── DeviceSyncSettingsView.swift    # Sync profile config
 │   │   └── AdminSettingsView.swift         # Library scan controls
@@ -84,7 +85,8 @@ Muzakily/
 │   ├── AudioTranscoder.swift      # MP3 transcoding
 │   ├── RemoteControlManager.swift # WebSocket device control
 │   ├── HandoffManager.swift       # iOS Handoff via NSUserActivity
-│   └── UploadManager.swift        # Multipart file upload
+│   ├── UploadManager.swift        # Multipart file upload
+│   └── AudioQualitySettings.swift # Streaming/download quality preferences
 └── Resources/
     ├── Info.plist                 # Includes NSUserActivityTypes
     ├── Muzakily.entitlements      # File access, bookmarks, USB
@@ -121,6 +123,8 @@ ContentView()
 
 ## API Integration
 
+**Important:** The API documentation in `api-documentation/api/` is the source of truth for all endpoint details, request/response formats, and behavior. Always consult it before implementing or modifying API calls.
+
 ### Base URL Configuration
 - Stored in Keychain, user-configurable at login
 - Default: `https://your-server.com/api/v1`
@@ -138,10 +142,15 @@ ContentView()
 | `/logout` | POST | Invalidate token |
 | `/songs` | GET | Paginated song list |
 | `/songs/{id}` | GET | Single song details |
+| `/songs/{id}` | PATCH | Update song metadata (admin) |
+| `/songs/bulk` | PUT | Bulk update songs (admin) |
 | `/songs/{id}/stream` | GET | Get streaming URL |
 | `/songs/{id}/download` | GET | Download song file |
+| `/songs/{id}/tags` | POST/DELETE | Add/remove tags from song |
 | `/songs/upload` | POST | Upload audio file (admin) |
 | `/albums` | GET | Paginated album list |
+| `/albums/{id}/cover` | POST | Upload album cover (admin) |
+| `/albums/{id}/refresh-cover` | POST | Fetch cover from external sources (admin) |
 | `/artists` | GET | Paginated artist list |
 | `/playlists` | GET/POST | List/create playlists |
 | `/playlists/{id}/songs` | GET/POST/DELETE | Manage playlist songs (paginated) |
@@ -154,6 +163,24 @@ ContentView()
 | `/devices/commands` | POST | Send remote commands |
 | `/admin/library/scan` | POST | Trigger library scan |
 | `/admin/library/scan/status` | GET | Scan progress |
+| `/interactions/play` | POST | Record play for analytics |
+
+### Song Metadata Update (Admin)
+**Single song:** `PATCH /songs/{id}`
+- Fields: title, artist_name, album_name, year, track, disc, genre, lyrics
+- May create new artist/album if names don't match existing
+
+**Bulk update:** `PUT /songs/bulk`
+- Fields: song_ids (required), title, artist_name, album_name, year, track, disc, genre, add_tag_ids, remove_tag_ids
+- No lyrics support in bulk mode
+
+**Tag management:** Separate endpoints
+- `POST /songs/{id}/tags` with `{"tag_ids": [1, 2]}`
+- `DELETE /songs/{id}/tags` with `{"tag_ids": [1, 2]}`
+
+**Album covers:** Managed at album level
+- `POST /albums/{id}/cover` - Upload custom cover (multipart)
+- `POST /albums/{id}/refresh-cover` - Fetch from MusicBrainz/Discogs
 
 ### Request Pattern
 ```swift
@@ -178,6 +205,7 @@ let response: SongResponse = try await APIClient.shared.request(
 2. Fetches stream URL from API
 3. Creates `AVPlayerItem` and plays
 4. Updates Now Playing info for Control Center/media keys
+5. Records play after 30s or 50% played (whichever is first)
 
 ## Data Models
 
@@ -332,10 +360,13 @@ Full implementation plan with API details, Swift code examples, and macOS-specif
 - **Handoff with iOS** - NSUserActivity for now playing state
 - **File Upload** - Admin-only multipart upload with drag-drop
 - **Admin Features** - Library scan trigger and status monitoring
+- **Play Count Tracking** - Records plays after 30s or 50% threshold
+- **Audio Quality Settings** - Streaming/download format and bitrate selection (cache-aware)
 
-**Not Yet Implemented (from design doc):**
-- Smart Playlists with rule builder UI
-- Touch Bar support
+**Not Yet Implemented:**
+- Recently Played view (`/songs/recently-played` endpoint)
+- Lyrics display (data exists on Song model)
+- Player state sync (`/player/state`, `/player/sync` - for "continue on another device" feature)
 
 ## Code Style Notes
 

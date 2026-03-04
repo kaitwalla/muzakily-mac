@@ -1,37 +1,48 @@
 import Foundation
 
 struct Album: Identifiable, Codable, Hashable {
-    let id: Int
-    let title: String
-    let artistId: Int?
+    let id: String
+    let name: String
+    let artistId: String?
+    let artistName: String?
+    let cover: String?
     let year: Int?
-    let coverPath: String?
     let songCount: Int?
-    let totalDuration: Int?
+    let totalLength: Double?
     let createdAt: String?
     let updatedAt: String?
 
-    // Relationships
-    let artist: Artist?
-    let songs: [Song]?
-
     enum CodingKeys: String, CodingKey {
-        case id, title, year, artist, songs
+        case id, name, cover, year
         case artistId = "artist_id"
-        case coverPath = "cover_path"
+        case artistName = "artist_name"
         case songCount = "song_count"
-        case totalDuration = "total_duration"
+        case totalLength = "total_length"
         case createdAt = "created_at"
         case updatedAt = "updated_at"
     }
 
     var displayArtist: String {
-        artist?.name ?? "Unknown Artist"
+        artistName ?? "Unknown Artist"
     }
 
     var coverURL: URL? {
-        guard let coverPath = coverPath else { return nil }
-        return URL(string: "\(APIConfig.baseURL)/albums/\(id)/cover")
+        guard let cover = cover else { return nil }
+        return URL(string: cover)
+    }
+
+    /// Convenience initializer for creating placeholder albums
+    init(id: String, name: String, artistName: String?) {
+        self.id = id
+        self.name = name
+        self.artistId = nil
+        self.artistName = artistName
+        self.cover = nil
+        self.year = nil
+        self.songCount = nil
+        self.totalLength = nil
+        self.createdAt = nil
+        self.updatedAt = nil
     }
 }
 

@@ -67,12 +67,6 @@ struct AlbumsView: View {
                             Button("Play") {
                                 playAlbum(album)
                             }
-                            Button("Play Next") {
-                                // Would need to fetch album songs
-                            }
-                            Button("Add to Queue") {
-                                // Would need to fetch album songs
-                            }
                         }
                 }
             }
@@ -88,9 +82,9 @@ struct AlbumsView: View {
     }
 
     private func playAlbum(_ album: Album) {
-        Task {
-            if let fullAlbum = await libraryVM.getAlbum(album.id),
-               let songs = fullAlbum.songs {
+        let songs = libraryVM.getAlbumSongs(album.id)
+        if !songs.isEmpty {
+            Task {
                 await playerVM.play(songs: songs)
             }
         }
@@ -110,7 +104,7 @@ struct AlbumCard: View {
 
             // Info
             VStack(alignment: .leading, spacing: 2) {
-                Text(album.title)
+                Text(album.name)
                     .font(.subheadline)
                     .fontWeight(.medium)
                     .lineLimit(1)
@@ -167,7 +161,7 @@ struct AlbumDetailView: View {
     @EnvironmentObject var libraryVM: LibraryViewModel
     @EnvironmentObject var playerVM: PlayerViewModel
 
-    @State private var fullAlbum: Album?
+    @State private var songs: [Song] = []
     @State private var isLoading = true
 
     var body: some View {
@@ -181,19 +175,17 @@ struct AlbumDetailView: View {
 
                 Spacer()
 
-                Text(album.title)
+                Text(album.name)
                     .font(.headline)
 
                 Spacer()
 
                 Button("Play All") {
-                    if let songs = fullAlbum?.songs {
-                        Task {
-                            await playerVM.play(songs: songs)
-                        }
+                    Task {
+                        await playerVM.play(songs: songs)
                     }
                 }
-                .disabled(fullAlbum?.songs?.isEmpty ?? true)
+                .disabled(songs.isEmpty)
             }
             .padding()
 
@@ -202,16 +194,22 @@ struct AlbumDetailView: View {
             if isLoading {
                 ProgressView()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else if let songs = fullAlbum?.songs {
+            } else {
                 List(songs) { song in
                     HStack {
-                        if let track = song.trackNumber {
+                        if let track = song.track {
                             Text("\(track)")
                                 .foregroundColor(.secondary)
                                 .frame(width: 30)
                         }
 
                         Text(song.title)
+
+                        if song.isFavorite {
+                            Image(systemName: "heart.fill")
+                                .foregroundColor(.red)
+                                .font(.caption)
+                        }
 
                         Spacer()
 
@@ -231,8 +229,9 @@ struct AlbumDetailView: View {
             }
         }
         .frame(width: 500, height: 400)
-        .task {
-            fullAlbum = await libraryVM.getAlbum(album.id)
+        .onAppear {
+            // Load from local store (synchronous)
+            songs = libraryVM.getAlbumSongs(album.id)
             isLoading = false
         }
     }

@@ -27,6 +27,7 @@ final class PlayerManager: ObservableObject {
     private var timeObserver: Any?
     private var cancellables = Set<AnyCancellable>()
     private var originalQueue: [Song] = []
+    private var playRecordedForCurrentSong = false
 
     private init() {
         setupRemoteCommands()
@@ -46,7 +47,29 @@ final class PlayerManager: ObservableObject {
         error = nil
 
         do {
-            let streamURL = try await APIClient.shared.getStreamURL(for: song.id)
+            // Priority: Downloaded > StreamCache > Local Library > Stream
+            // Validate file existence before using local paths (they may be stale)
+            let streamURL: URL
+            var shouldCacheInBackground = false
+
+            if let downloadedURL = DownloadManager.shared.getLocalPath(for: song.id),
+               FileManager.default.fileExists(atPath: downloadedURL.path) {
+                streamURL = downloadedURL
+            } else if let cachedURL = StreamingCache.shared.getCachedPath(for: song.id),
+                      FileManager.default.fileExists(atPath: cachedURL.path) {
+                streamURL = cachedURL
+            } else if let localURL = LocalLibraryManager.shared.getLocalPath(for: song.id),
+                      FileManager.default.fileExists(atPath: localURL.path) {
+                streamURL = localURL
+            } else {
+                let settings = AudioQualitySettings.shared
+                streamURL = try await APIClient.shared.getStreamURL(
+                    for: song.id,
+                    format: settings.streamingFormat,
+                    bitrate: settings.streamingBitrate
+                )
+                shouldCacheInBackground = true
+            }
 
             // Stop current playback
             player?.pause()
@@ -74,9 +97,15 @@ final class PlayerManager: ObservableObject {
             currentSong = song
             isPlaying = true
             isLoading = false
+            playRecordedForCurrentSong = false
 
             // Update Now Playing
             updateNowPlayingInfo()
+
+            // Cache song in background while streaming
+            if shouldCacheInBackground {
+                StreamingCache.shared.cacheCurrentSong(song)
+            }
 
         } catch {
             self.error = "Failed to play: \(error.localizedDescription)"
@@ -92,6 +121,9 @@ final class PlayerManager: ObservableObject {
         currentIndex = isShuffle ? queue.firstIndex(of: songs[index]) ?? 0 : index
 
         await play(song: queue[currentIndex])
+
+        // Pre-fetch upcoming songs
+        StreamingCache.shared.prefetchQueue(queue, currentIndex: currentIndex)
     }
 
     func togglePlayPause() {
@@ -139,11 +171,15 @@ final class PlayerManager: ObservableObject {
             currentIndex += 1
             Task {
                 await play(song: queue[currentIndex])
+                // Pre-fetch upcoming songs after advancing
+                StreamingCache.shared.prefetchQueue(queue, currentIndex: currentIndex)
             }
         } else if repeatMode == .all {
             currentIndex = 0
             Task {
                 await play(song: queue[currentIndex])
+                // Pre-fetch upcoming songs after wrapping
+                StreamingCache.shared.prefetchQueue(queue, currentIndex: currentIndex)
             }
         }
     }
@@ -161,11 +197,15 @@ final class PlayerManager: ObservableObject {
             currentIndex -= 1
             Task {
                 await play(song: queue[currentIndex])
+                // Pre-fetch upcoming songs after going back
+                StreamingCache.shared.prefetchQueue(queue, currentIndex: currentIndex)
             }
         } else if repeatMode == .all {
             currentIndex = queue.count - 1
             Task {
                 await play(song: queue[currentIndex])
+                // Pre-fetch upcoming songs after wrapping
+                StreamingCache.shared.prefetchQueue(queue, currentIndex: currentIndex)
             }
         }
     }
@@ -266,6 +306,35 @@ final class PlayerManager: ObservableObject {
         timeObserver = player?.addPeriodicTimeObserver(forInterval: interval, queue: .main) { [weak self] time in
             Task { @MainActor in
                 self?.currentTime = time.seconds
+                self?.checkAndRecordPlay()
+            }
+        }
+    }
+
+    private func checkAndRecordPlay() {
+        guard !playRecordedForCurrentSong,
+              let song = currentSong,
+              duration > 0 else { return }
+
+        // Standard scrobble threshold: 30 seconds or 50% of song, whichever is less
+        let threshold = min(30, duration * 0.5)
+
+        if currentTime >= threshold {
+            playRecordedForCurrentSong = true
+
+            // Update current song's play count locally
+            currentSong = song.withPlayCount(song.playCount + 1)
+
+            // Notify LibraryViewModel to update its data
+            NotificationCenter.default.post(
+                name: .songPlayRecorded,
+                object: nil,
+                userInfo: ["songId": song.id]
+            )
+
+            // Record play on server (fire-and-forget)
+            Task {
+                await APIClient.shared.recordPlay(songId: song.id)
             }
         }
     }
@@ -373,6 +442,13 @@ final class PlayerManager: ObservableObject {
         }
 
         MPNowPlayingInfoCenter.default().nowPlayingInfo = info
+
+        // Update Handoff activity
+        HandoffManager.shared.updateNowPlayingActivity(
+            song: currentSong,
+            isPlaying: isPlaying,
+            position: currentTime
+        )
     }
 }
 

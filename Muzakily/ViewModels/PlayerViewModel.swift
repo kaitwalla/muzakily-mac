@@ -9,10 +9,10 @@ class PlayerViewModel: ObservableObject {
     private let playerManager: PlayerManager
     private var cancellables = Set<AnyCancellable>()
 
-    init(playerManager: PlayerManager = .shared) {
-        self.playerManager = playerManager
+    init(playerManager: PlayerManager? = nil) {
+        self.playerManager = playerManager ?? PlayerManager.shared
 
-        playerManager.objectWillChange
+        self.playerManager.objectWillChange
             .receive(on: RunLoop.main)
             .sink { [weak self] _ in
                 self?.objectWillChange.send()

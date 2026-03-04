@@ -10,12 +10,12 @@ struct PaginationLinks: Codable {
 }
 
 struct PaginationMeta: Codable {
-    let currentPage: Int
+    let currentPage: Int?
     let from: Int?
-    let lastPage: Int
-    let perPage: Int
+    let lastPage: Int?
+    let perPage: Int?
     let to: Int?
-    let total: Int
+    let total: Int?
 
     enum CodingKeys: String, CodingKey {
         case currentPage = "current_page"
@@ -41,34 +41,61 @@ struct LoginRequest: Codable {
 }
 
 struct LoginResponse: Codable {
-    let token: String
-    let user: User
+    let data: LoginData
+
+    struct LoginData: Codable {
+        let token: String
+        let user: User
+    }
+
+    var token: String { data.token }
+    var user: User { data.user }
+}
+
+struct UserResponse: Codable {
+    let data: User
 }
 
 struct User: Codable, Identifiable {
     let id: Int
+    let uuid: String?
     let name: String
     let email: String
+    let role: String?  // Optional to handle missing field gracefully
+    let isAdminFlag: Bool?  // Some APIs return is_admin directly
     let createdAt: String?
-    let updatedAt: String?
 
     enum CodingKeys: String, CodingKey {
-        case id, name, email
+        case id, uuid, name, email, role
+        case isAdminFlag = "is_admin"
         case createdAt = "created_at"
-        case updatedAt = "updated_at"
+    }
+
+    /// Convenience property to check if user is admin
+    var isAdmin: Bool {
+        // Check explicit is_admin flag first, then role (case-insensitive)
+        isAdminFlag ?? (role?.lowercased() == "admin")
     }
 }
 
 // MARK: - Stream
 
 struct StreamResponse: Codable {
-    let url: String
-    let expiresAt: String?
+    let data: StreamData
 
-    enum CodingKeys: String, CodingKey {
-        case url
-        case expiresAt = "expires_at"
+    struct StreamData: Codable {
+        let url: String
+        let audioFormat: String?
+        let audioLength: Double?
+
+        enum CodingKeys: String, CodingKey {
+            case url
+            case audioFormat = "audio_format"
+            case audioLength = "audio_length"
+        }
     }
+
+    var url: String { data.url }
 }
 
 // MARK: - Search
@@ -83,7 +110,7 @@ struct SearchResponse: Codable {
 // MARK: - Favorites
 
 struct FavoriteRequest: Codable {
-    let songId: Int
+    let songId: String
 
     enum CodingKeys: String, CodingKey {
         case songId = "song_id"
@@ -138,5 +165,78 @@ enum NetworkError: LocalizedError {
         case .networkError(let error):
             return "Network error: \(error.localizedDescription)"
         }
+    }
+}
+
+// MARK: - Sync
+
+/// Response from /sync/status endpoint
+struct SyncStatusResponse: Codable {
+    let lastLibraryUpdate: String?
+    let counts: SyncCounts?
+
+    enum CodingKeys: String, CodingKey {
+        case lastLibraryUpdate = "last_library_update"
+        case counts
+    }
+}
+
+struct SyncCounts: Codable {
+    let songs: Int
+    let albums: Int
+    let artists: Int
+    let playlists: Int
+}
+
+/// Response from /deleted endpoint
+struct DeletedItemsResponse: Codable {
+    let songs: [String]
+    let albums: [String]
+    let artists: [String]
+    let playlists: [String]
+    let tags: [Int]?
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        songs = try container.decodeIfPresent([String].self, forKey: .songs) ?? []
+        albums = try container.decodeIfPresent([String].self, forKey: .albums) ?? []
+        artists = try container.decodeIfPresent([String].self, forKey: .artists) ?? []
+        playlists = try container.decodeIfPresent([String].self, forKey: .playlists) ?? []
+        tags = try container.decodeIfPresent([Int].self, forKey: .tags)
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case songs, albums, artists, playlists, tags
+    }
+}
+
+/// Local sync state stored in Keychain
+struct SyncState: Codable {
+    var lastSyncAt: String?
+    var songsLastSync: String?
+    var albumsLastSync: String?
+    var artistsLastSync: String?
+    var playlistsLastSync: String?
+    var tagsLastSync: String?
+
+    static var empty: SyncState {
+        SyncState()
+    }
+
+    /// ISO 8601 date formatter for sync timestamps
+    static let dateFormatter: ISO8601DateFormatter = {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        return formatter
+    }()
+
+    /// Format a Date as ISO 8601 string for API requests
+    static func formatDate(_ date: Date) -> String {
+        dateFormatter.string(from: date)
+    }
+
+    /// Parse an ISO 8601 string to Date
+    static func parseDate(_ string: String) -> Date? {
+        dateFormatter.date(from: string)
     }
 }

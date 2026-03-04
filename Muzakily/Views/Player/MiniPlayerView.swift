@@ -114,6 +114,9 @@ struct MiniPlayerView: View {
                     .frame(width: 80)
                 }
 
+                // Remote picker
+                RemotePickerButton()
+
                 // Expand button
                 Button {
                     playerVM.showFullPlayer = true
@@ -146,7 +149,7 @@ struct MiniPlayerView: View {
     }
 
     private func albumArt(for song: Song) -> some View {
-        AsyncImage(url: song.album?.coverURL) { phase in
+        AsyncImage(url: song.albumCoverURL) { phase in
             switch phase {
             case .success(let image):
                 image

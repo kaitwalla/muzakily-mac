@@ -55,6 +55,9 @@ final class AuthManager: ObservableObject {
             currentUser = response.user
             isAuthenticated = true
             error = nil
+
+            // Fetch app config (Pusher credentials, etc.)
+            await fetchAppConfig()
         } catch let networkError as NetworkError {
             // Clear invalid URL on failure
             KeychainHelper.shared.clearAll()
@@ -77,13 +80,16 @@ final class AuthManager: ObservableObject {
         do {
             try await APIClient.shared.requestVoid(
                 endpoint: APIConfig.Endpoints.logout,
-                method: .post
+                method: .delete
             )
         } catch {
             // Ignore logout errors - we'll clear local state anyway
         }
 
+        // Clear all local data
         KeychainHelper.shared.clearAll()
+        LibraryStore.shared.clearAll()
+
         currentUser = nil
         isAuthenticated = false
         isLoading = false
@@ -104,13 +110,30 @@ final class AuthManager: ObservableObject {
         guard isAuthenticated else { return }
 
         do {
-            let response: User = try await APIClient.shared.request(
+            let response: UserResponse = try await APIClient.shared.request(
                 endpoint: APIConfig.Endpoints.user
             )
-            currentUser = response
-            try KeychainHelper.shared.saveUser(response)
+            currentUser = response.data
+            try KeychainHelper.shared.saveUser(response.data)
         } catch {
             // Ignore refresh errors
+        }
+    }
+
+    // MARK: - App Config
+
+    func fetchAppConfig() async {
+        do {
+            let response: AppConfigResponse = try await APIClient.shared.request(
+                endpoint: APIConfig.Endpoints.config
+            )
+
+            if let key = response.pusherKey, let cluster = response.pusherCluster {
+                try KeychainHelper.shared.savePusherConfig(key: key, cluster: cluster)
+            }
+        } catch {
+            // Config endpoint may not exist - not critical
+            print("[Auth] Failed to fetch app config: \(error.localizedDescription)")
         }
     }
 

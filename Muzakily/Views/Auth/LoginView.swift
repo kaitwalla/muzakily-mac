@@ -12,13 +12,12 @@ struct LoginView: View {
         VStack(spacing: 0) {
             // Header
             VStack(spacing: 16) {
-                Image(systemName: "music.note.house.fill")
-                    .font(.system(size: 60))
-                    .foregroundStyle(.linearGradient(
-                        colors: [.blue, .purple],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    ))
+                Image("Logo")
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 100, height: 100)
+                    .clipShape(RoundedRectangle(cornerRadius: 26))
+                    .shadow(color: .black.opacity(0.2), radius: 10, x: 0, y: 5)
 
                 Text("Muzakily")
                     .font(.largeTitle)

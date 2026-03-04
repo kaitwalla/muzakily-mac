@@ -141,22 +141,26 @@ struct NowPlayingView: View {
             Spacer()
                 .frame(height: 30)
 
-            // Volume
-            HStack(spacing: 12) {
-                Image(systemName: "speaker.fill")
-                    .foregroundColor(.secondary)
+            // Volume and Remote Picker
+            HStack(spacing: 20) {
+                HStack(spacing: 12) {
+                    Image(systemName: "speaker.fill")
+                        .foregroundColor(.secondary)
 
-                Slider(
-                    value: Binding(
-                        get: { Double(playerManager.volume) },
-                        set: { playerVM.setVolume(Float($0)) }
-                    ),
-                    in: 0...1
-                )
-                .frame(width: 200)
+                    Slider(
+                        value: Binding(
+                            get: { Double(playerManager.volume) },
+                            set: { playerVM.setVolume(Float($0)) }
+                        ),
+                        in: 0...1
+                    )
+                    .frame(width: 200)
 
-                Image(systemName: "speaker.wave.3.fill")
-                    .foregroundColor(.secondary)
+                    Image(systemName: "speaker.wave.3.fill")
+                        .foregroundColor(.secondary)
+                }
+
+                RemotePickerButton()
             }
 
             Spacer()
@@ -166,7 +170,7 @@ struct NowPlayingView: View {
     }
 
     private func albumArt(for song: Song) -> some View {
-        AsyncImage(url: song.album?.coverURL) { phase in
+        AsyncImage(url: song.albumCoverURL) { phase in
             switch phase {
             case .success(let image):
                 image

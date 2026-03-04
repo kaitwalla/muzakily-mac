@@ -28,5 +28,11 @@
 	<string></string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>NSUserActivityTypes</key>
+	<array>
+		<string>com.muzakily.nowplaying</string>
+	</array>
+	<key>NSRemovableVolumesUsageDescription</key>
+	<string>Muzakily needs access to sync music to your portable audio player.</string>
 </dict>
 </plist>

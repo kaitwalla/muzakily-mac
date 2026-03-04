@@ -54,6 +54,52 @@ final class KeychainHelper {
         return String(data: data, encoding: .utf8)
     }
 
+    // MARK: - Sync State Storage
+
+    func saveSyncState(_ state: SyncState) throws {
+        let encoder = JSONEncoder()
+        let data = try encoder.encode(state)
+        try save(data, forKey: "sync_state")
+    }
+
+    func getSyncState() -> SyncState? {
+        guard let data = get(forKey: "sync_state") else { return nil }
+        let decoder = JSONDecoder()
+        return try? decoder.decode(SyncState.self, from: data)
+    }
+
+    func deleteSyncState() {
+        delete(forKey: "sync_state")
+    }
+
+    // MARK: - Pusher Config Storage
+
+    func savePusherConfig(key: String, cluster: String) throws {
+        try save(Data(key.utf8), forKey: "pusher_key")
+        do {
+            try save(Data(cluster.utf8), forKey: "pusher_cluster")
+        } catch {
+            // Rollback the first write if second fails
+            delete(forKey: "pusher_key")
+            throw error
+        }
+    }
+
+    func getPusherKey() -> String? {
+        guard let data = get(forKey: "pusher_key") else { return nil }
+        return String(data: data, encoding: .utf8)
+    }
+
+    func getPusherCluster() -> String? {
+        guard let data = get(forKey: "pusher_cluster") else { return nil }
+        return String(data: data, encoding: .utf8)
+    }
+
+    func deletePusherConfig() {
+        delete(forKey: "pusher_key")
+        delete(forKey: "pusher_cluster")
+    }
+
     // MARK: - Generic Keychain Operations
 
     private func save(_ data: Data, forKey key: String) throws {
@@ -105,6 +151,8 @@ final class KeychainHelper {
     func clearAll() {
         deleteToken()
         deleteUser()
+        deleteSyncState()
+        deletePusherConfig()
     }
 }
 

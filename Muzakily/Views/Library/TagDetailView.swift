@@ -42,8 +42,8 @@ struct TagDetailView: View {
             }
         }
         .background(Color(.windowBackgroundColor))
-        .task {
-            await loadTagSongs()
+        .onAppear {
+            loadTagSongs()
         }
     }
 
@@ -72,6 +72,16 @@ struct TagDetailView: View {
             TableColumn("Album", value: \.displayAlbum)
                 .width(min: 120)
 
+            TableColumn("Favorite") { song in
+                if song.isFavorite {
+                    Image(systemName: "heart.fill")
+                        .foregroundStyle(.red)
+                        .font(.caption)
+                        .accessibilityLabel("Favorite")
+                }
+            }
+            .width(24)
+
             TableColumn("Duration") { song in
                 Text(song.formattedDuration)
                     .monospacedDigit()
@@ -95,20 +105,10 @@ struct TagDetailView: View {
         }
     }
 
-    private func loadTagSongs() async {
+    /// Load songs from local store
+    private func loadTagSongs() {
         isLoading = true
-
-        do {
-            let queryItems = [URLQueryItem(name: "tag_id", value: String(tag.id))]
-            let response: SongResponse = try await APIClient.shared.request(
-                endpoint: APIConfig.Endpoints.songs,
-                queryItems: queryItems
-            )
-            songs = response.data
-        } catch {
-            libraryVM.error = "Failed to load tag songs: \(error.localizedDescription)"
-        }
-
+        songs = libraryVM.getTagSongs(tag.id)
         isLoading = false
     }
 }
@@ -117,8 +117,11 @@ struct TagDetailView: View {
     TagDetailView(tag: Tag(
         id: 1,
         name: "Chill",
+        slug: "chill",
         color: "#3B82F6",
         songCount: 42,
+        parentId: nil,
+        children: nil,
         createdAt: nil,
         updatedAt: nil
     ))

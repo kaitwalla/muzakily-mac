@@ -135,6 +135,8 @@ struct ArtistDetailView: View {
     @EnvironmentObject var playerVM: PlayerViewModel
 
     @State private var fullArtist: Artist?
+    @State private var albums: [Album] = []
+    @State private var songs: [Song] = []
     @State private var isLoading = true
 
     var body: some View {
@@ -154,13 +156,11 @@ struct ArtistDetailView: View {
                 Spacer()
 
                 Button("Play All") {
-                    if let songs = fullArtist?.songs {
-                        Task {
-                            await playerVM.play(songs: songs)
-                        }
+                    Task {
+                        await playerVM.play(songs: songs)
                     }
                 }
-                .disabled(fullArtist?.songs?.isEmpty ?? true)
+                .disabled(songs.isEmpty)
             }
             .padding()
 
@@ -181,7 +181,7 @@ struct ArtistDetailView: View {
                         }
 
                         // Albums
-                        if let albums = fullArtist?.albums, !albums.isEmpty {
+                        if !albums.isEmpty {
                             VStack(alignment: .leading, spacing: 8) {
                                 Text("Albums")
                                     .font(.headline)
@@ -194,7 +194,7 @@ struct ArtistDetailView: View {
                                             .cornerRadius(4)
 
                                         VStack(alignment: .leading) {
-                                            Text(album.title)
+                                            Text(album.name)
                                                 .fontWeight(.medium)
                                             if let year = album.year {
                                                 Text(String(year))
@@ -211,7 +211,7 @@ struct ArtistDetailView: View {
                         }
 
                         // Songs
-                        if let songs = fullArtist?.songs, !songs.isEmpty {
+                        if !songs.isEmpty {
                             VStack(alignment: .leading, spacing: 8) {
                                 Text("Songs")
                                     .font(.headline)
@@ -220,6 +220,13 @@ struct ArtistDetailView: View {
                                 ForEach(songs) { song in
                                     HStack {
                                         Text(song.title)
+
+                                        if song.isFavorite {
+                                            Image(systemName: "heart.fill")
+                                                .foregroundColor(.red)
+                                                .font(.caption)
+                                        }
+
                                         Spacer()
                                         Text(song.formattedDuration)
                                             .foregroundColor(.secondary)
@@ -244,7 +251,10 @@ struct ArtistDetailView: View {
         }
         .frame(width: 500, height: 500)
         .task {
+            // getArtist is async (may fetch from API), others are local
             fullArtist = await libraryVM.getArtist(artist.id)
+            albums = libraryVM.getArtistAlbums(artist.id)
+            songs = libraryVM.getArtistSongs(artist.id)
             isLoading = false
         }
     }

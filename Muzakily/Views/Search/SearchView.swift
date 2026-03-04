@@ -205,7 +205,7 @@ struct SongSearchRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            AsyncImage(url: song.album?.coverURL) { phase in
+            AsyncImage(url: song.albumCoverURL) { phase in
                 switch phase {
                 case .success(let image):
                     image
@@ -234,6 +234,13 @@ struct SongSearchRow: View {
             }
 
             Spacer()
+
+            if song.isFavorite {
+                Image(systemName: "heart.fill")
+                    .foregroundStyle(.red)
+                    .font(.caption)
+                    .accessibilityLabel("Favorite")
+            }
 
             Text(song.formattedDuration)
                 .font(.caption)
@@ -277,7 +284,7 @@ struct PlaylistSearchRow: View {
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
                         )
-                        Image(systemName: playlist.isSmart ? "gearshape" : "music.note.list")
+                        Image(systemName: playlist.isSmart ? "bolt.fill" : "music.note.list")
                             .foregroundColor(.white)
                     }
                 }

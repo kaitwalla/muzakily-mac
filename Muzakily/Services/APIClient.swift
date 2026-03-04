@@ -71,6 +71,7 @@ actor APIClient {
                 do {
                     return try decoder.decode(T.self, from: data)
                 } catch {
+                    await ErrorLogManager.shared.logDecodingError(error, endpoint: endpoint)
                     throw NetworkError.decodingError(error)
                 }
             case 401:
@@ -78,9 +79,13 @@ actor APIClient {
                 throw NetworkError.unauthorized
             case 400...499:
                 let errorMessage = try? decoder.decode(APIError.self, from: data)
+                let message = errorMessage?.message ?? "Client error"
+                await ErrorLogManager.shared.log("HTTP \(httpResponse.statusCode): \(message)", details: endpoint, source: "Network")
                 throw NetworkError.serverError(httpResponse.statusCode, errorMessage?.message)
             case 500...599:
                 let errorMessage = try? decoder.decode(APIError.self, from: data)
+                let message = errorMessage?.message ?? "Server error"
+                await ErrorLogManager.shared.log("HTTP \(httpResponse.statusCode): \(message)", details: endpoint, source: "Network")
                 throw NetworkError.serverError(httpResponse.statusCode, errorMessage?.message)
             default:
                 throw NetworkError.serverError(httpResponse.statusCode, nil)
@@ -147,12 +152,45 @@ actor APIClient {
 
     // MARK: - Stream URL
 
-    func getStreamURL(for songId: Int) async throws -> URL {
-        let response: StreamResponse = try await request(endpoint: APIConfig.Endpoints.songStream(songId))
+    func getStreamURL(for songId: String, format: AudioFormat? = nil, bitrate: AudioBitrate? = nil) async throws -> URL {
+        var queryItems: [URLQueryItem]?
+
+        if let format = format, format != .original {
+            queryItems = [
+                URLQueryItem(name: "format", value: format.rawValue),
+                URLQueryItem(name: "bitrate", value: String((bitrate ?? .high).rawValue))
+            ]
+        }
+
+        let response: StreamResponse = try await request(
+            endpoint: APIConfig.Endpoints.songStream(songId),
+            queryItems: queryItems
+        )
         guard let url = URL(string: response.url) else {
             throw NetworkError.invalidURL
         }
         return url
+    }
+
+    // MARK: - Play Tracking
+
+    func recordPlay(songId: String) async {
+        struct RecordPlayRequest: Encodable {
+            let song_id: String
+        }
+
+        do {
+            try await requestVoid(
+                endpoint: APIConfig.Endpoints.recordPlay,
+                method: .post,
+                body: RecordPlayRequest(song_id: songId)
+            )
+        } catch {
+            // Fire-and-forget - don't interrupt playback for tracking failures
+            #if DEBUG
+            print("Failed to record play for song \(songId): \(error)")
+            #endif
+        }
     }
 
     // MARK: - Image URL with Auth

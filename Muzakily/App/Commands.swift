@@ -58,10 +58,19 @@ struct MuzakilyCommands: Commands {
             }
             .keyboardShortcut("f", modifiers: .command)
         }
+
+        CommandGroup(replacing: .help) {
+            Button("Error Log...") {
+                NotificationCenter.default.post(name: .showErrorLog, object: nil)
+            }
+            .keyboardShortcut("e", modifiers: [.command, .option])
+        }
     }
 }
 
 extension Notification.Name {
     static let refreshLibrary = Notification.Name("refreshLibrary")
     static let focusSearch = Notification.Name("focusSearch")
+    static let showErrorLog = Notification.Name("showErrorLog")
+    static let songPlayRecorded = Notification.Name("songPlayRecorded")
 }
